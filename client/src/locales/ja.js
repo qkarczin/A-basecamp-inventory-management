@@ -112,8 +112,10 @@ export default {
     title: 'パフォーマンスレポート',
     description: '四半期ごとの業績指標と月次トレンドを表示します',
     periodCovered: '対象期間: {from} - {to}',
+    monthYear: '{year}年{month}',
     loading: 'レポートを読み込み中...',
-    error: 'レポートを読み込めませんでした。サーバーが起動しているか確認して、もう一度お試しください。',
+    error:
+      'レポートを読み込めませんでした。サーバーが起動しているか確認して、もう一度お試しください。',
     empty: '現在のフィルターに一致するデータはありません。',
     quarterly: {
       title: '四半期業績',
@@ -245,7 +247,8 @@ export default {
   restocking: {
     title: '補充発注',
     description: '予測需要に基づき、予算内で補充発注を計画します',
-    filtersNote: '需要予測は倉庫やカテゴリ別に分かれていないため、グローバルフィルターは適用されません。',
+    filtersNote:
+      '需要予測は倉庫やカテゴリ別に分かれていないため、グローバルフィルターは適用されません。',
     budget: '予算',
     recommendedItems: '推奨品目',
     summary: {

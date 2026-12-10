@@ -29,7 +29,9 @@
             </thead>
             <tbody>
               <tr v-for="q in quarterlyData" :key="q.quarter">
-                <td><strong>{{ q.quarter }}</strong></td>
+                <td>
+                  <strong>{{ q.quarter }}</strong>
+                </td>
                 <td class="num">{{ q.total_orders }}</td>
                 <td class="num">{{ formatMoney(q.total_revenue) }}</td>
                 <td class="num">{{ formatMoney(q.avg_order_value) }}</td>
@@ -86,17 +88,25 @@
             </thead>
             <tbody>
               <tr v-for="(month, index) in monthlyData" :key="month.month">
-                <td><strong>{{ formatMonth(month.month) }}</strong></td>
+                <td>
+                  <strong>{{ formatMonth(month.month) }}</strong>
+                </td>
                 <td class="num">{{ month.order_count }}</td>
                 <td class="num">{{ formatMoney(month.revenue) }}</td>
                 <td class="num">
-                  <span v-if="index > 0" :class="getChangeClass(month.revenue, monthlyData[index - 1].revenue)">
+                  <span
+                    v-if="index > 0"
+                    :class="getChangeClass(month.revenue, monthlyData[index - 1].revenue)"
+                  >
                     {{ getChangeValue(month.revenue, monthlyData[index - 1].revenue) }}
                   </span>
                   <span v-else>-</span>
                 </td>
                 <td class="num">
-                  <span v-if="index > 0" :class="getChangeClass(month.revenue, monthlyData[index - 1].revenue)">
+                  <span
+                    v-if="index > 0"
+                    :class="getChangeClass(month.revenue, monthlyData[index - 1].revenue)"
+                  >
                     {{ getGrowthRate(month.revenue, monthlyData[index - 1].revenue) }}
                   </span>
                   <span v-else>-</span>
@@ -137,7 +147,20 @@ import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
 import { formatCurrencyWithDecimals } from '../utils/currency'
 
-const MONTH_KEYS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
+const MONTH_KEYS = [
+  'jan',
+  'feb',
+  'mar',
+  'apr',
+  'may',
+  'jun',
+  'jul',
+  'aug',
+  'sep',
+  'oct',
+  'nov',
+  'dec'
+]
 const MAX_BAR_HEIGHT = 200
 
 export default {
@@ -186,11 +209,12 @@ export default {
     // Money is rounded (not truncated) to 2 decimals; yen conversion follows the locale
     const formatMoney = (amount) => formatCurrencyWithDecimals(amount, currentCurrency.value, 2)
 
-    // 'YYYY-MM' -> localized "Jan 2025"; falls back to the raw string if malformed
+    // 'YYYY-MM' -> localized label ("Jan 2025", "2025年1月"); the word order comes from
+    // the reports.monthYear pattern because it differs by language. Falls back to the raw string.
     const formatMonth = (monthStr) => {
       const [year, month] = String(monthStr).split('-')
       const key = MONTH_KEYS[parseInt(month, 10) - 1]
-      return key ? `${t('months.' + key)} ${year}` : String(monthStr)
+      return key ? t('reports.monthYear', { month: t('months.' + key), year }) : String(monthStr)
     }
 
     const totalRevenue = computed(() => monthlyData.value.reduce((sum, m) => sum + m.revenue, 0))
@@ -221,8 +245,12 @@ export default {
         to: formatMonth(monthlyData.value[monthlyData.value.length - 1].month)
       }
     })
-    const periodLabel = computed(() => (periodRange.value ? t('reports.periodCovered', periodRange.value) : ''))
-    const chartLabel = computed(() => (periodRange.value ? t('reports.trend.chartLabel', periodRange.value) : ''))
+    const periodLabel = computed(() =>
+      periodRange.value ? t('reports.periodCovered', periodRange.value) : ''
+    )
+    const chartLabel = computed(() =>
+      periodRange.value ? t('reports.trend.chartLabel', periodRange.value) : ''
+    )
 
     const getBarHeight = (revenue) => {
       if (maxRevenue.value === 0) return 0
@@ -253,7 +281,9 @@ export default {
     const getGrowthRate = (current, previous) => {
       if (previous === 0) return 'N/A'
       const rate = ((current - previous) / previous) * 100
-      return (rate > 0 ? '+' : '') + rate.toFixed(1) + '%'
+      // Same signs as the Change column: '+' and a typographic minus (U+2212) on the absolute value
+      const sign = rate > 0 ? '+' : rate < 0 ? '−' : ''
+      return sign + Math.abs(rate).toFixed(1) + '%'
     }
 
     watch([selectedPeriod, selectedLocation, selectedCategory, selectedStatus], loadData)

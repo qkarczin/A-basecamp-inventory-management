@@ -112,6 +112,7 @@ export default {
     title: 'Performance Reports',
     description: 'View quarterly performance metrics and monthly trends',
     periodCovered: 'Period covered: {from} - {to}',
+    monthYear: '{month} {year}',
     loading: 'Loading reports...',
     error: 'Could not load the reports. Check that the server is running and try again.',
     empty: 'No data matches the current filters.',
@@ -245,7 +246,8 @@ export default {
   restocking: {
     title: 'Restocking',
     description: 'Plan a restocking order based on forecasted demand within your budget',
-    filtersNote: 'Global filters do not apply here: demand forecasts are not broken down by warehouse or category.',
+    filtersNote:
+      'Global filters do not apply here: demand forecasts are not broken down by warehouse or category.',
     budget: 'Budget',
     recommendedItems: 'Recommended Items',
     summary: {
