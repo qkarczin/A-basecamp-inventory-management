@@ -6,8 +6,14 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
-    subtitle: 'Inventory Management System'
+    subtitle: 'Inventory Management System',
+    primary: 'Primary navigation',
+    collapseSidebar: 'Collapse sidebar',
+    reports: 'Reports',
+    language: 'Language',
+    expandSidebar: 'Expand sidebar'
   },
 
   // Dashboard
@@ -112,6 +118,18 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submittedOrders: {
+      title: 'Submitted Orders',
+      empty: 'No restocking orders have been submitted yet.',
+      orderNumber: 'Order #',
+      items: 'Items',
+      totalCost: 'Total Cost',
+      submittedDate: 'Submitted',
+      leadTime: 'Lead Time',
+      expectedDelivery: 'Expected Delivery',
+      status: 'Status',
+      days: '{count} days'
+    },
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -189,12 +207,42 @@ export default {
   },
 
   // Filters
+  restocking: {
+    title: 'Restocking',
+    description: 'Plan a restocking order based on forecasted demand within your budget',
+    filtersNote: 'Global filters do not apply here: demand forecasts are not broken down by warehouse or category.',
+    budget: 'Budget',
+    recommendedItems: 'Recommended Items',
+    summary: {
+      totalCost: 'Total Cost',
+      remainingBudget: 'Remaining Budget',
+      itemsCount: 'Items',
+      longestLeadTime: 'Longest Lead Time'
+    },
+    table: {
+      sku: 'SKU',
+      productName: 'Product',
+      trend: 'Demand Trend',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time'
+    },
+    days: '{count} days',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    success: 'Restocking order {orderNumber} was submitted.',
+    viewOrders: 'View in Orders',
+    error: 'Failed to place the restocking order.',
+    empty: 'The budget is too low to restock any item. Increase the budget to see recommendations.'
+  },
   filters: {
     timePeriod: 'Time Period',
     location: 'Location',
     category: 'Category',
     orderStatus: 'Order Status',
     all: 'All',
+    resetFilters: 'Reset all filters',
     allMonths: 'All Months'
   },
 

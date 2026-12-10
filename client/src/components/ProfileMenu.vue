@@ -1,7 +1,11 @@
 <template>
-  <div class="profile-menu">
+  <div class="profile-menu" :class="{ compact }">
     <button
       class="profile-button"
+      :aria-label="currentUser.name"
+      aria-haspopup="menu"
+      :aria-expanded="String(isDropdownOpen)"
+      :title="compact ? currentUser.name : null"
       @click="toggleDropdown"
       @blur="handleBlur"
     >
@@ -78,6 +82,11 @@ import { ref, computed } from 'vue'
 import { useAuth } from '../composables/useAuth'
 import { useI18n } from '../composables/useI18n'
 
+defineProps({
+  // Icon-rail mode: avatar only, dropdown opens beside the rail.
+  compact: { type: Boolean, default: false }
+})
+
 const { currentUser, logout, getInitials } = useAuth()
 const { t } = useI18n()
 
@@ -120,29 +129,48 @@ const handleLogout = () => {
   position: relative;
 }
 
+/* Sits on the dark sidebar: ghost button, light text. */
 .profile-button {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.5rem 0.875rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: var(--space-3);
+  height: 48px;
+  padding: 0 var(--space-3);
+  background: none;
+  border: none;
+  border-radius: var(--radius-control);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease;
   font-family: inherit;
 }
 
 .profile-button:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: var(--color-sidebar-hover);
+}
+
+/* Same amber ring as the nav items so keyboard focus is visible on the dark sidebar. */
+.profile-button:focus-visible {
+  background: var(--color-sidebar-hover);
+  outline: 2px solid var(--color-amber);
+  outline-offset: -2px;
+}
+
+.compact .profile-button {
+  justify-content: center;
+  padding: 0;
+}
+
+.compact .profile-name,
+.compact .profile-button .chevron {
+  display: none;
 }
 
 .avatar {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  background: var(--color-primary);
   color: white;
   display: flex;
   align-items: center;
@@ -153,13 +181,20 @@ const handleLogout = () => {
 }
 
 .profile-name {
-  font-size: 0.875rem;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  font-size: var(--text-base);
   font-weight: 500;
-  color: #0f172a;
+  color: var(--color-sidebar-active);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .chevron {
-  color: #64748b;
+  color: var(--color-sidebar-text);
+  flex-shrink: 0;
   transition: transform 0.2s ease;
 }
 
@@ -169,15 +204,24 @@ const handleLogout = () => {
 
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
+  /* Opens upward: the menu lives at the bottom of the sidebar. */
+  bottom: calc(100% + 0.5rem);
+  left: 0;
   min-width: 280px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
   z-index: 1000;
   overflow: hidden;
+}
+
+/* Rail mode: open to the right of the rail, bottom-aligned with the button. */
+.compact .dropdown-menu {
+  bottom: 0;
+  /* The trigger is inset by the sidebar's 12px padding, so 100% stops short of the rail edge:
+     add that padding back, plus an 8px gap, or the menu looks glued to the rail. */
+  left: calc(100% + var(--space-3) + var(--space-2));
 }
 
 .dropdown-header {
@@ -192,7 +236,7 @@ const handleLogout = () => {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  background: var(--color-primary);
   color: white;
   display: flex;
   align-items: center;
@@ -269,7 +313,7 @@ const handleLogout = () => {
 
 .task-badge {
   margin-left: auto;
-  background: #2563eb;
+  background: var(--color-primary);
   color: white;
   font-size: 0.75rem;
   font-weight: 600;
