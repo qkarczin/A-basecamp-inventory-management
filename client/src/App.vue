@@ -50,10 +50,7 @@
       </main>
     </div>
 
-    <ProfileDetailsModal
-      :is-open="showProfileDetails"
-      @close="showProfileDetails = false"
-    />
+    <ProfileDetailsModal :is-open="showProfileDetails" @close="showProfileDetails = false" />
 
     <TasksModal
       :is-open="showTasks"
@@ -102,7 +99,9 @@ export default {
       try {
         const saved = localStorage.getItem(SIDEBAR_KEY)
         if (saved !== null) return saved === 'true'
-      } catch (e) { /* storage unavailable: fall through to the viewport default */ }
+      } catch (e) {
+        /* storage unavailable: fall through to the viewport default */
+      }
       // Same breakpoint as the CSS (max-width: 900px) so JS and CSS agree at exactly 900px.
       return typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches
     }
@@ -111,7 +110,9 @@ export default {
       collapsed.value = !collapsed.value
       try {
         localStorage.setItem(SIDEBAR_KEY, String(collapsed.value))
-      } catch (e) { /* persistence is best effort */ }
+      } catch (e) {
+        /* persistence is best effort */
+      }
     }
 
     // Same 7 routes and order as before.
@@ -152,18 +153,18 @@ export default {
     const deleteTask = async (taskId) => {
       try {
         // Check if it's a mock task (from currentUser)
-        const isMockTask = currentUser.value.tasks.some(t => t.id === taskId)
+        const isMockTask = currentUser.value.tasks.some((t) => t.id === taskId)
 
         if (isMockTask) {
           // Remove from mock tasks
-          const index = currentUser.value.tasks.findIndex(t => t.id === taskId)
+          const index = currentUser.value.tasks.findIndex((t) => t.id === taskId)
           if (index !== -1) {
             currentUser.value.tasks.splice(index, 1)
           }
         } else {
           // Remove from API tasks
           await api.deleteTask(taskId)
-          apiTasks.value = apiTasks.value.filter(t => t.id !== taskId)
+          apiTasks.value = apiTasks.value.filter((t) => t.id !== taskId)
         }
       } catch (err) {
         console.error('Failed to delete task:', err)
@@ -173,7 +174,7 @@ export default {
     const toggleTask = async (taskId) => {
       try {
         // Check if it's a mock task (from currentUser)
-        const mockTask = currentUser.value.tasks.find(t => t.id === taskId)
+        const mockTask = currentUser.value.tasks.find((t) => t.id === taskId)
 
         if (mockTask) {
           // Toggle mock task status
@@ -181,7 +182,7 @@ export default {
         } else {
           // Toggle API task
           const updatedTask = await api.toggleTask(taskId)
-          const index = apiTasks.value.findIndex(t => t.id === taskId)
+          const index = apiTasks.value.findIndex((t) => t.id === taskId)
           if (index !== -1) {
             apiTasks.value[index] = updatedTask
           }
@@ -250,11 +251,15 @@ export default {
 }
 
 @media (max-width: 900px) {
-  :root { --gutter: 16px; }
+  :root {
+    --gutter: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }
@@ -382,7 +387,9 @@ body {
   cursor: pointer;
   /* Clip long labels here (not on .sidebar) so dropdowns stay visible. */
   overflow: hidden;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .nav-item:hover,
@@ -399,12 +406,12 @@ body {
 
 /* Active state driven by router-link's aria-current, which Vue Router sets only on the
    exact-active link, so Overview ("/") is not lit on other pages. */
-.nav-item[aria-current="page"] {
+.nav-item[aria-current='page'] {
   color: var(--color-sidebar-active);
   background: var(--color-sidebar-hover);
 }
 
-.nav-item[aria-current="page"]::before {
+.nav-item[aria-current='page']::before {
   content: '';
   position: absolute;
   left: 0;
@@ -415,7 +422,7 @@ body {
   background: var(--color-amber);
 }
 
-.nav-item[aria-current="page"] .app-icon {
+.nav-item[aria-current='page'] .app-icon {
   color: var(--color-amber);
 }
 
