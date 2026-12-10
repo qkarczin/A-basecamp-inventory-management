@@ -1,7 +1,11 @@
 <template>
-  <div class="language-switcher">
+  <div class="language-switcher" :class="{ compact }">
     <button
       class="language-button"
+      :aria-label="`${t('nav.language')}: ${localeName}`"
+      aria-haspopup="menu"
+      :aria-expanded="String(isDropdownOpen)"
+      :title="compact ? localeName : null"
       @click="toggleDropdown"
       @blur="handleBlur"
     >
@@ -58,7 +62,12 @@
 import { ref } from 'vue'
 import { useI18n } from '../composables/useI18n'
 
-const { currentLocale, setLocale, availableLocales, localeName } = useI18n()
+const props = defineProps({
+  // Icon-rail mode: hide the label/chevron and open the dropdown beside the rail.
+  compact: { type: Boolean, default: false }
+})
+
+const { t, currentLocale, setLocale, availableLocales, localeName } = useI18n()
 
 const isDropdownOpen = ref(false)
 
@@ -93,56 +102,87 @@ const selectLanguage = (locale) => {
   position: relative;
 }
 
+/* Sits on the dark sidebar: ghost button, light text. */
 .language-button {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.875rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: var(--space-3);
+  height: 40px;
+  padding: 0 var(--space-3);
+  background: none;
+  border: none;
+  border-radius: var(--radius-control);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
   font-family: inherit;
-  font-size: 0.875rem;
-  color: #334155;
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-sidebar-text);
 }
 
 .language-button:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: var(--color-sidebar-hover);
+  color: var(--color-sidebar-active);
+}
+
+/* Same amber ring as the nav items so keyboard focus is visible on the dark sidebar. */
+.language-button:focus-visible {
+  background: var(--color-sidebar-hover);
+  color: var(--color-sidebar-active);
+  outline: 2px solid var(--color-amber);
+  outline-offset: -2px;
 }
 
 .globe-icon {
-  color: #64748b;
   flex-shrink: 0;
 }
 
 .language-label {
-  font-weight: 500;
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
 }
 
 .chevron {
-  color: #64748b;
   transition: transform 0.2s ease;
   flex-shrink: 0;
 }
 
+/* Dropdowns open upward because the switcher lives at the bottom of the sidebar. */
 .chevron-open {
   transform: rotate(180deg);
 }
 
+.compact .language-button {
+  justify-content: center;
+  padding: 0;
+}
+
+.compact .language-label,
+.compact .chevron {
+  display: none;
+}
+
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  min-width: 160px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 180px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
   z-index: 1000;
   overflow: hidden;
+}
+
+/* Rail mode: open to the right of the rail, bottom-aligned with the button. */
+.compact .dropdown-menu {
+  bottom: 0;
+  /* The trigger is inset by the sidebar's 12px padding, so 100% stops short of the rail edge:
+     add that padding back, plus an 8px gap, or the menu looks glued to the rail. */
+  left: calc(100% + var(--space-3) + var(--space-2));
 }
 
 .dropdown-item {
@@ -150,15 +190,15 @@ const selectLanguage = (locale) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   background: none;
   border: none;
   text-align: left;
   cursor: pointer;
   transition: background 0.15s ease;
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: var(--text-base);
   font-weight: 500;
   color: #334155;
 }
@@ -169,7 +209,7 @@ const selectLanguage = (locale) => {
 
 .dropdown-item.active {
   background: #eff6ff;
-  color: #2563eb;
+  color: var(--color-primary);
 }
 
 .language-name {
@@ -177,7 +217,7 @@ const selectLanguage = (locale) => {
 }
 
 .check-icon {
-  color: #2563eb;
+  color: var(--color-primary);
   flex-shrink: 0;
 }
 </style>
