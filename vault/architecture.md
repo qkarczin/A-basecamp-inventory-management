@@ -32,6 +32,13 @@ Tous les filtres ne s'appliquent pas à toutes les vues : voir [[ecarts-connus]]
 - Les surcharges scopées de `.card`, `.page-header` et `.stat-card` ont été supprimées dans Inventory, Reports et Dashboard. Restent volontairement : les libellés en majuscules du Dashboard (`.section-title`, KPI).
 - Décisions validées par l'utilisateur le 2026-12-10. Le skill réutilisable est dans `.claude/skills/saas-sidebar-redesign/`.
 
+## Rapports (Reports)
+
+- `GET /api/reports/quarterly` et `/monthly-trends` acceptent les 4 filtres et passent par `apply_filters` + `filter_by_month`, comme `/api/orders` : les totaux concordent.
+- Le trimestre est calculé depuis la date (toutes années), trié par (année, trimestre) ; montants arrondis au centime côté serveur ; modèles `QuarterlyReport` et `MonthlyTrend`.
+- `Reports.vue` (Composition API) passe par `api.js`, recharge à chaque changement de filtre, traduit tout (`reports.*`) et formate via `formatCurrencyWithDecimals` (USD/JPY). Plus de « YTD » : la page affiche la période couverte.
+- Corrigé le 2026-12-10 (bug bounty).
+
 ## Tests
 
-51 tests backend (dont `test_restocking.py`) : `cd tests && uv run --project ../server pytest`. Pas de tests frontend.
+64 tests backend (dont `test_restocking.py` et `test_reports.py`) : `cd tests && uv run --project ../server pytest`. Pas de tests frontend.

@@ -8,7 +8,6 @@ Relevés par lecture du code le 2026-12-10, non reproduits dans le navigateur. V
 - `api.js` appelle `/api/tasks`, absent de `main.py`.
 - `Dashboard.vue` utilise `PurchaseOrderModal`, composant inexistant ; aucune route `/api/purchase-orders`.
 - Le serveur renvoie `has_purchase_order`, le Dashboard teste `purchase_order_id`.
-- `Reports.vue` contourne `api.js`, ignore les filtres et la traduction.
 - `Spending.vue` n'applique que la période, et pas aux graphiques.
 - Certains KPI du Dashboard sont codés en dur.
 - `Backlog.vue` n'a pas de route.

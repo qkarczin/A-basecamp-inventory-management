@@ -108,6 +108,41 @@ export default {
   },
 
   // Orders
+  reports: {
+    title: 'パフォーマンスレポート',
+    description: '四半期ごとの業績指標と月次トレンドを表示します',
+    periodCovered: '対象期間: {from} - {to}',
+    loading: 'レポートを読み込み中...',
+    error: 'レポートを読み込めませんでした。サーバーが起動しているか確認して、もう一度お試しください。',
+    empty: '現在のフィルターに一致するデータはありません。',
+    quarterly: {
+      title: '四半期業績',
+      quarter: '四半期',
+      totalOrders: '総注文数',
+      totalRevenue: '総売上',
+      avgOrderValue: '平均注文額',
+      fulfillmentRate: '出荷達成率'
+    },
+    trend: {
+      title: '月次売上トレンド',
+      chartLabel: '月次売上の棒グラフ ({from} から {to})'
+    },
+    mom: {
+      title: '前月比分析',
+      month: '月',
+      orders: '注文数',
+      revenue: '売上',
+      change: '増減額',
+      growthRate: '成長率'
+    },
+    stats: {
+      totalRevenue: '総売上',
+      avgMonthlyRevenue: '月平均売上',
+      totalOrders: '総注文数',
+      bestQuarter: '最高業績の四半期'
+    }
+  },
+
   orders: {
     title: '注文',
     description: '顧客注文の表示と管理',

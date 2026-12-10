@@ -108,6 +108,41 @@ export default {
   },
 
   // Orders
+  reports: {
+    title: 'Performance Reports',
+    description: 'View quarterly performance metrics and monthly trends',
+    periodCovered: 'Period covered: {from} - {to}',
+    loading: 'Loading reports...',
+    error: 'Could not load the reports. Check that the server is running and try again.',
+    empty: 'No data matches the current filters.',
+    quarterly: {
+      title: 'Quarterly Performance',
+      quarter: 'Quarter',
+      totalOrders: 'Total Orders',
+      totalRevenue: 'Total Revenue',
+      avgOrderValue: 'Avg Order Value',
+      fulfillmentRate: 'Fulfillment Rate'
+    },
+    trend: {
+      title: 'Monthly Revenue Trend',
+      chartLabel: 'Bar chart of monthly revenue, {from} to {to}'
+    },
+    mom: {
+      title: 'Month-over-Month Analysis',
+      month: 'Month',
+      orders: 'Orders',
+      revenue: 'Revenue',
+      change: 'Change',
+      growthRate: 'Growth Rate'
+    },
+    stats: {
+      totalRevenue: 'Total revenue',
+      avgMonthlyRevenue: 'Avg monthly revenue',
+      totalOrders: 'Total orders',
+      bestQuarter: 'Best quarter'
+    }
+  },
+
   orders: {
     title: 'Orders',
     description: 'View and manage customer orders',
