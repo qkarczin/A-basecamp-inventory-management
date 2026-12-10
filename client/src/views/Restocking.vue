@@ -56,7 +56,9 @@
 
       <div class="card">
         <div class="card-header card-header-row">
-          <h3 class="card-title">{{ t('restocking.recommendedItems') }} ({{ recommendations.length }})</h3>
+          <h3 class="card-title">
+            {{ t('restocking.recommendedItems') }} ({{ recommendations.length }})
+          </h3>
           <button
             type="button"
             class="place-order-btn"
@@ -67,7 +69,9 @@
           </button>
         </div>
 
-        <div v-if="recommendations.length === 0" class="empty-note">{{ t('restocking.empty') }}</div>
+        <div v-if="recommendations.length === 0" class="empty-note">
+          {{ t('restocking.empty') }}
+        </div>
         <div v-else class="table-container">
           <table>
             <thead>
@@ -83,14 +87,20 @@
             </thead>
             <tbody>
               <tr v-for="rec in recommendations" :key="rec.item_sku">
-                <td><strong>{{ rec.item_sku }}</strong></td>
+                <td>
+                  <strong>{{ rec.item_sku }}</strong>
+                </td>
                 <td>{{ translateProductName(rec.item_name) }}</td>
                 <td>
-                  <span :class="['badge', trendBadgeClass(rec.trend)]">{{ t(`trends.${rec.trend}`) }}</span>
+                  <span :class="['badge', trendBadgeClass(rec.trend)]">{{
+                    t(`trends.${rec.trend}`)
+                  }}</span>
                 </td>
                 <td>{{ rec.quantity }}</td>
                 <td>{{ formatMoney(rec.unit_cost, 2) }}</td>
-                <td><strong>{{ formatMoney(rec.lineTotal, 2) }}</strong></td>
+                <td>
+                  <strong>{{ formatMoney(rec.lineTotal, 2) }}</strong>
+                </td>
                 <td>{{ t('restocking.days', { count: rec.lead_time_days }) }}</td>
               </tr>
             </tbody>
@@ -143,9 +153,8 @@ export default {
     // Priority order: increasing demand first, then stable, then decreasing;
     // within a trend, the largest relative growth (forecast vs current) first.
     const candidates = computed(() => {
-      const growth = (f) => (f.current_demand > 0
-        ? (f.forecasted_demand - f.current_demand) / f.current_demand
-        : 0) // guard against division by zero
+      const growth = (f) =>
+        f.current_demand > 0 ? (f.forecasted_demand - f.current_demand) / f.current_demand : 0 // guard against division by zero
       return [...withQuantity.value].sort((a, b) => {
         const rankDiff = (TREND_RANK[a.trend] ?? 3) - (TREND_RANK[b.trend] ?? 3)
         if (rankDiff !== 0) return rankDiff
@@ -155,7 +164,10 @@ export default {
 
     // Slider max: cost of restocking every candidate, rounded up to the next step
     const maxBudget = computed(() => {
-      const totalCents = candidates.value.reduce((sum, c) => sum + c.quantity * toCents(c.unit_cost), 0)
+      const totalCents = candidates.value.reduce(
+        (sum, c) => sum + c.quantity * toCents(c.unit_cost),
+        0
+      )
       return Math.ceil(totalCents / 100 / BUDGET_STEP) * BUDGET_STEP
     })
 
@@ -183,8 +195,8 @@ export default {
       return result
     })
 
-    const totalCost = computed(() =>
-      recommendations.value.reduce((sum, r) => sum + toCents(r.lineTotal), 0) / 100
+    const totalCost = computed(
+      () => recommendations.value.reduce((sum, r) => sum + toCents(r.lineTotal), 0) / 100
     )
     const remainingBudget = computed(() => (toCents(budget.value) - toCents(totalCost.value)) / 100)
     const longestLeadTime = computed(() =>
@@ -206,7 +218,7 @@ export default {
         error.value = null
         forecasts.value = await api.getDemandForecasts()
         // Default to 50% of the max, rounded to the slider step (set once, after data loads)
-        budget.value = Math.round((maxBudget.value / 2) / BUDGET_STEP) * BUDGET_STEP
+        budget.value = Math.round(maxBudget.value / 2 / BUDGET_STEP) * BUDGET_STEP
       } catch (err) {
         error.value = 'Failed to load demand forecasts: ' + err.message
       } finally {

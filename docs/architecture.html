@@ -92,7 +92,7 @@
     <tr><td>Charts</td><td>Hand-written SVG and CSS</td><td>No chart library</td></tr>
     <tr><td>Styling</td><td>Plain CSS, tokens on <code>:root</code> in <code>App.vue</code>; IBM Plex Sans via @fontsource</td><td>Icons are inline SVG (<code>AppIcon.vue</code>), no icon library</td></tr>
     <tr><td>API</td><td>Python 3.11+, FastAPI, Pydantic 2, Uvicorn</td><td>Dependencies managed with uv</td></tr>
-    <tr><td>Tests</td><td>pytest, FastAPI TestClient</td><td>51 backend tests in <code>tests/backend/</code>; no frontend tests</td></tr>
+    <tr><td>Tests</td><td>pytest, FastAPI TestClient</td><td>64 backend tests in <code>tests/backend/</code>; no frontend tests</td></tr>
   </table></div>
 
   <h2 id="flow">Data flow</h2>
@@ -116,7 +116,7 @@
     <tr><td>Restocking <code>/restocking</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>Forecasts have no warehouse or category; budget drives the recommendation</td></tr>
     <tr><td>Orders: Submitted Orders</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Restocking orders, always shown in full</td></tr>
     <tr><td>Spending <code>/spending</code></td><td>Partial</td><td>-</td><td>-</td><td>-</td><td>Client-side only; charts ignore the period</td></tr>
-    <tr><td>Reports <code>/reports</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>Calls the API directly, bypassing <code>api.js</code></td></tr>
+    <tr><td>Reports <code>/reports</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Both report endpoints use the same filters as orders, so totals agree</td></tr>
   </table></div>
 
   <h2 id="api">API endpoints</h2>
@@ -130,7 +130,7 @@
     <tr><td><code>POST /api/restocking-orders</code></td><td>body: budget, items (SKU, quantity)</td><td>Restocking. The server reprices, rejects totals over budget, and sets lead time to the slowest item.</td></tr>
     <tr><td><code>GET /api/backlog</code></td><td>none</td><td>Dashboard</td></tr>
     <tr><td><code>GET /api/spending/summary | monthly | categories | transactions</code></td><td>none</td><td>Spending</td></tr>
-    <tr><td><code>GET /api/reports/quarterly | monthly-trends</code></td><td>none</td><td>Reports</td></tr>
+    <tr><td><code>GET /api/reports/quarterly | monthly-trends</code></td><td>warehouse, category, status, month</td><td>Reports</td></tr>
   </table></div>
   <p>Interactive API docs are served at <code>http://localhost:8001/docs</code> while the backend runs.</p>
 
@@ -152,7 +152,6 @@
     <li><b>Task endpoints are missing.</b> <code>api.js</code> calls <code>/api/tasks</code>, which <code>main.py</code> does not define, so loading tasks fails on app start.</li>
     <li><b>Purchase orders are unfinished.</b> <code>Dashboard.vue</code> uses a <code>PurchaseOrderModal</code> component that does not exist, and there are no <code>/api/purchase-orders</code> routes.</li>
     <li><b>Field mismatch on backlog.</b> The server returns <code>has_purchase_order</code>; the Dashboard checks <code>purchase_order_id</code>.</li>
-    <li><b>Reports ignores filters and translations</b>, and hardcodes the API URL.</li>
     <li><b>Some Dashboard KPIs are hardcoded</b> (for example turnover rate and fill rate).</li>
     <li><b>Unrouted view:</b> <code>Backlog.vue</code> has no route.</li>
     <li><b>Backlog count ignores filters</b> in the dashboard summary.</li>
